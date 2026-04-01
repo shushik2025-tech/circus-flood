@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню</title>
+    <link rel="stylesheet" href="css/main3.css">
+</head>
+<body>
+    <div class="header"><div class="ddd">Что бы вы хотели узнать?</div></div>
+    
+    <!-- Две кнопки с суффиксами -->
+    <p><div class="sss"><a href="index3.html" onclick="markVisited('index3')">роль суффиксов в образовании слов</a></div></p>
+    <p><div class="sss"><a href="index10.html" onclick="markVisited('index10')">суффиксы, образующие слова</a></div></p>
+        <p><div class="sss"><a href="words.html" onclick="markVisited('words')">необычные слова и их способ образования</a></div></p>
+    
+    <!-- Разделитель (появится только когда обе страницы открыты) -->
+    <div id="dividerContainer" style="display: none;">
+        <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-star">⭐</span>
+            <span class="divider-line"></span>
+        </div>
+    </div>
+    
+    <!-- Кнопка вывода (изначально скрыта, ведёт в index11) -->
+    <div id="conclusionContainer" style="display: none;">
+        <p><div class="sss conclusion-button"><a href="index11.html">📝 вывод</a></div></p>
+    </div>
+    
+    <!-- Сообщение, если ещё не все страницы открыты -->
+    <div id="lockMessage" class="lock-message">
+        🔗 сначала прочитайте обе страницы
+    </div>
+    
+    <!-- Кнопка для сброса -->
+    <div style="margin-top: 30px;">
+        <button onclick="resetProgress()" class="test-button">🔄 сброс (тест)</button>
+    </div>
+    
+    <img src="photo_2026-02-16_21-13-11.jpg" width="300px">
+
+    <script>
+        // УБИРАЕМ АВТОМАТИЧЕСКУЮ ОЧИСТКУ! Теперь ничего не удаляем при загрузке
+
+        // Функция для отметки посещённой страницы
+        function markVisited(pageId) {
+            localStorage.setItem(pageId, 'visited');
+            console.log('✅ Отмечено: ' + pageId);
+        }
+
+        // Функция для проверки, посещены ли нужные страницы
+        function checkProgress() {
+            console.log('🔍 Проверяем прогресс...');
+            
+            // Получаем значения из localStorage
+            const index3Visited = localStorage.getItem('index3') === 'visited';
+            const index10Visited = localStorage.getItem('index10') === 'visited';
+            
+            console.log('📊 index3 посещена: ' + index3Visited);
+            console.log('📊 index10 посещена: ' + index10Visited);
+            
+            const dividerContainer = document.getElementById('dividerContainer');
+            const conclusionContainer = document.getElementById('conclusionContainer');
+            const lockMessage = document.getElementById('lockMessage');
+            
+            if (index3Visited && index10Visited) {
+                console.log('🎉 Обе страницы посещены - показываем вывод!');
+                
+                // Показываем разделитель и кнопку вывода
+                dividerContainer.style.display = 'block';
+                conclusionContainer.style.display = 'block';
+                lockMessage.style.display = 'none';
+                
+                // Добавляем праздничный эффект
+                celebrate();
+            } else {
+                console.log('⏳ Не все страницы посещены');
+                
+                // Прячем разделитель и кнопку, показываем сообщение
+                dividerContainer.style.display = 'none';
+                conclusionContainer.style.display = 'none';
+                lockMessage.style.display = 'block';
+            }
+        }
+        
+        // Праздничный эффект
+        function celebrate() {
+            // Анимируем звёздочку
+            const star = document.querySelector('.divider-star');
+            if (star) {
+                star.style.animation = 'starCelebrate 1.2s ease-out';
+                setTimeout(() => {
+                    star.style.animation = 'starPulse 2s ease-in-out infinite';
+                }, 1200);
+            }
+            
+            // Конфетти
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 30);
+            }
+        }
+        
+        // Создание одной конфеттины
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.top = '-10px';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.width = '8px';
+            confetti.style.height = '15px';
+            confetti.style.borderRadius = '40% 40% 0 0';
+            confetti.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+            confetti.style.zIndex = '1000';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.animation = 'confettiFall 2s linear forwards';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 2000);
+        }
+        
+        // Сброс прогресса (для тестирования)
+        function resetProgress() {
+            localStorage.removeItem('index3');
+            localStorage.removeItem('index10');
+            console.log('🔄 Прогресс сброшен');
+            checkProgress();
+        }
+        
+        // Проверяем прогресс при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Страница загружена');
+            checkProgress();
+        });
+        
+        // Добавляем стили для анимаций
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes starCelebrate {
+                0% { transform: scale(1) rotate(0deg); color: #ffd700; }
+                25% { transform: scale(1.8) rotate(180deg); color: gold; }
+                50% { transform: scale(2.2) rotate(360deg); color: orange; }
+                75% { transform: scale(1.5) rotate(540deg); color: gold; }
+                100% { transform: scale(1) rotate(720deg); }
+            }
+            
+            @keyframes confettiFall {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+            
+            .lock-message {
+                background: rgba(177, 109, 155, 0.15);
+                backdrop-filter: blur(5px);
+                color: #b16d9b;
+                font-family: 'Comfortaa', cursive;
+                font-size: 1.2rem;
+                padding: 15px 30px;
+                border-radius: 50px;
+                margin: 25px auto;
+                text-align: center;
+                border: 2px dashed #b16d9b;
+                max-width: 400px;
+                animation: pulse 2.5s ease-in-out infinite;
+            }
+            
+            @keyframes pulse {
+                0%, 100% { opacity: 0.8; transform: scale(1); }
+                50% { opacity: 1; transform: scale(1.02); }
+            }
+            
+            #conclusionContainer, #dividerContainer {
+                animation: slideDown 0.6s ease-out;
+            }
+            
+            @keyframes slideDown {
+                0% { opacity: 0; transform: translateY(-20px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            
+            .test-button {
+                background: #ccc;
+                border: none;
+                padding: 8px 20px;
+                border-radius: 30px;
+                font-family: 'Comfortaa', cursive;
+                cursor: pointer;
+                opacity: 0.5;
+                transition: opacity 0.3s;
+            }
+            
+            .test-button:hover {
+                opacity: 1;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

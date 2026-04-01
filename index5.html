@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приставочно-суффиксальный способ</title>
+    <link rel="stylesheet" href="css/main5.css">
+</head>
+<body>
+    <div class="header">
+        <div class="ddd">🧩 Приставочно-суффиксальный способ</div>
+    </div>
+    
+    <p class="description">Приставочно-суффиксальный способ — когда к слову одновременно добавляются приставка и суффикс</p>
+    
+    <div class="interactive-container">
+        <div class="transformation-game">
+            <div class="game-card">
+                <div class="game-question">
+                    <span class="question-text">Как это работает?</span>
+                </div>
+                
+                <!-- Интерактивные карточки для демонстрации -->
+                <div class="demo-cards">
+                    <div class="demo-card" onclick="showTransformation(this, 'мор', 'приморский', 'при-', '-ск-')">
+                        <div class="demo-original">мор</div>
+                        <div class="demo-arrow">→</div>
+                        <div class="demo-result">приморский</div>
+                        <div class="demo-explanation hidden">
+                            <span class="explain-part">приставка <span class="morpheme">при-</span> + суффикс <span class="morpheme">-ск-</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-card" onclick="showTransformation(this, 'снег', 'подснежник', 'под-', '-ник-')">
+                        <div class="demo-original">снег</div>
+                        <div class="demo-arrow">→</div>
+                        <div class="demo-result">подснежник</div>
+                        <div class="demo-explanation hidden">
+                            <span class="explain-part">приставка <span class="morpheme">под-</span> + суффикс <span class="morpheme">-ник-</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-card" onclick="showTransformation(this, 'берег', 'прибрежный', 'при-', '-н-')">
+                        <div class="demo-original">берег</div>
+                        <div class="demo-arrow">→</div>
+                        <div class="demo-result">прибрежный</div>
+                        <div class="demo-explanation hidden">
+                            <span class="explain-part">приставка <span class="morpheme">при-</span> + суффикс <span class="morpheme">-н-</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Подсказка -->
+                <div class="hint-box">
+                    <div class="hint-icon">💡</div>
+                    <div class="hint-text">
+                        <strong>Нажмите на любую карточку</strong> — увидите, какие части добавились к слову!
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Дополнительные примеры -->
+        <div class="extra-examples">
+            <h3 class="subtitle-small">📚 Ещё примеры:</h3>
+            <div class="examples-chips">
+                <div class="example-chip">лес → прилесный (при- + -н-)</div>
+                <div class="example-chip">вода → подводный (под- + -н-)</div>
+                <div class="example-chip">сушь → засушливый (за- + -лив-)</div>
+                <div class="example-chip">ночь → ночной (приставка нулевая + -н-)</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="image-container">
+        <img src="photo_5312153609581565834_y.jpg" alt="Приставочно-суффиксальный способ">
+    </div>
+    
+    <div class="back-button">
+        <a href="index6.html">← продолжить</a>
+    </div>
+
+    <script>
+        function showTransformation(card, original, result, prefix, suffix) {
+            // Закрываем все другие открытые карточки
+            const allCards = document.querySelectorAll('.demo-card');
+            allCards.forEach(c => {
+                if (c !== card && c.classList.contains('active')) {
+                    c.classList.remove('active');
+                    const otherExplanation = c.querySelector('.demo-explanation');
+                    if (otherExplanation) otherExplanation.classList.add('hidden');
+                }
+            });
+            
+            // Переключаем состояние текущей карточки
+            card.classList.toggle('active');
+            const explanation = card.querySelector('.demo-explanation');
+            
+            if (card.classList.contains('active')) {
+                explanation.classList.remove('hidden');
+                explanation.style.animation = 'fadeInUp 0.3s ease';
+            } else {
+                explanation.classList.add('hidden');
+            }
+        }
+        
+        // Добавляем стили для анимации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .demo-card.active .demo-original,
+            .demo-card.active .demo-arrow,
+            .demo-card.active .demo-result {
+                animation: pulse 0.5s ease;
+            }
+            
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+            
+            .hidden {
+                display: none;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

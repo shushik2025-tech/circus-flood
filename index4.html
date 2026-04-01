@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приставочный способ</title>
+    <link rel="stylesheet" href="css/main4.css">
+</head>
+<body>
+    <div class="header"><div class="ddd">Суффиксальный способ</div></div>
+    
+    <p class="description">В этом способе к исходному слову добавляется суффикс</p>
+    
+    <p class="examples-title">Примеры:</p>
+    
+    <!-- Контейнер с примерами слов (без суффиксов) -->
+    <div class="words-container">
+        <div class="word-card" id="word1">
+            <span class="base-word">учить</span>
+            <span class="suffix hidden">→ учитель</span>
+        </div>
+        
+        <div class="word-card" id="word2">
+            <span class="base-word">камень</span>
+            <span class="suffix hidden">→ каменный</span>
+        </div>
+        
+        <div class="word-card" id="word3">
+            <span class="base-word">бег</span>
+            <span class="suffix hidden">→ бегун</span>
+        </div>
+        
+        <div class="word-card" id="word4">
+            <span class="base-word">футбол</span>
+            <span class="suffix hidden">→ футболист</span>
+        </div>
+        
+        <div class="word-card" id="word5">
+            <span class="base-word">груз</span>
+            <span class="suffix hidden">→ грузчик</span>
+        </div>
+    </div>
+    
+    <!-- Кнопка для добавления суффиксов -->
+    <button class="magic-button" id="addSuffixesBtn">добавить суффиксы </button>
+    
+    <!-- Кнопка сброса -->
+    <button class="reset-button" id="resetBtn">↺ сбросить</button>
+    
+    <div class="image-container">
+        <img src="photo_5312153609581565859_y.jpg" alt="Пример приставок">
+    </div>
+    
+    <!-- Кнопка назад в меню -->
+    <div class="back-button">
+        <a href="index5.html">Продолжить</a>
+    </div>
+
+    <!-- Добавляем JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const addBtn = document.getElementById('addSuffixesBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const wordCards = document.querySelectorAll('.word-card');
+            
+            // Функция для добавления суффиксов (приставок)
+            function addSuffixes() {
+                wordCards.forEach(card => {
+                    const suffix = card.querySelector('.suffix');
+                    suffix.classList.add('show');
+                    
+                    // Добавляем эффект свечения для карточки
+                    card.classList.add('transformed');
+                    
+                    // Скрываем исходное слово с эффектом
+                    const baseWord = card.querySelector('.base-word');
+                    baseWord.classList.add('fade-out');
+                });
+                
+                // Анимируем кнопку
+                addBtn.classList.add('clicked');
+                setTimeout(() => {
+                    addBtn.classList.remove('clicked');
+                }, 300);
+            }
+            
+            // Функция для сброса
+            function resetWords() {
+                wordCards.forEach(card => {
+                    const suffix = card.querySelector('.suffix');
+                    suffix.classList.remove('show');
+                    
+                    card.classList.remove('transformed');
+                    
+                    const baseWord = card.querySelector('.base-word');
+                    baseWord.classList.remove('fade-out');
+                });
+                
+                resetBtn.classList.add('clicked');
+                setTimeout(() => {
+                    resetBtn.classList.remove('clicked');
+                }, 300);
+            }
+            
+            // Обработчики событий
+            addBtn.addEventListener('click', addSuffixes);
+            resetBtn.addEventListener('click', resetWords);
+            
+            // Бонус: можно кликнуть на отдельную карточку
+            wordCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const suffix = this.querySelector('.suffix');
+                    const baseWord = this.querySelector('.base-word');
+                    
+                    if (suffix.classList.contains('show')) {
+                        suffix.classList.remove('show');
+                        this.classList.remove('transformed');
+                        baseWord.classList.remove('fade-out');
+                    } else {
+                        suffix.classList.add('show');
+                        this.classList.add('transformed');
+                        baseWord.classList.add('fade-out');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

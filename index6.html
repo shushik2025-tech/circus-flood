@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бессуффиксный способ</title>
+    <link rel="stylesheet" href="css/main6.css">
+</head>
+<body>
+    <div class="header">
+        <div class="ddd">Бессуффиксный способ</div>
+    </div>
+    
+    <p class="description">Бессуффиксный способ — когда новое слово образуется без суффикса, часто от глаголов или прилагательных</p>
+    
+    <div class="interactive-container">
+        <h2 class="subtitle">Превратим слово:</h2>
+        
+        <!-- Интерактивная игра "Превращение слов" -->
+        <div class="transformation-game">
+            <div class="game-card">
+                <div class="game-question">
+                    <span class="question-text">Из глагола в существительное:</span>
+                </div>
+                
+                <div class="word-pairs">
+                    <!-- Пара 1 -->
+                    <div class="word-pair" id="pair1">
+                        <div class="original-word" data-pair="1">переходить</div>
+                        <div class="arrow">→</div>
+                        <div class="target-word" id="target1" data-answer="переход" data-pair="1">
+                            <span class="placeholder">❓</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Пара 2 -->
+                    <div class="word-pair" id="pair2">
+                        <div class="original-word" data-pair="2">вырезать</div>
+                        <div class="arrow">→</div>
+                        <div class="target-word" id="target2" data-answer="вырез" data-pair="2">
+                            <span class="placeholder">❓</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Пара 3 -->
+                    <div class="word-pair" id="pair3">
+                        <div class="original-word" data-pair="3">синий</div>
+                        <div class="arrow">→</div>
+                        <div class="target-word" id="target3" data-answer="синь" data-pair="3">
+                            <span class="placeholder">❓</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Пара 4 -->
+                    <div class="word-pair" id="pair4">
+                        <div class="original-word" data-pair="4">глухой</div>
+                        <div class="arrow">→</div>
+                        <div class="target-word" id="target4" data-answer="глушь" data-pair="4">
+                            <span class="placeholder">❓</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="answers-section">
+                    <h3 class="answers-title">Выберите правильный ответ</h3>
+                    <div class="answers-grid">
+                        <div class="answer-chip" data-answer="переход" data-for="1">переход</div>
+                        <div class="answer-chip" data-answer="вырез" data-for="2">вырез</div>
+                        <div class="answer-chip" data-answer="синь" data-for="3">синь</div>
+                        <div class="answer-chip" data-answer="глушь" data-for="4">глушь</div>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button class="check-btn" id="checkBtn">проверить</button>
+                    <button class="reset-game-btn" id="resetGameBtn">заново</button>
+                </div>
+                
+                <div class="game-message hidden" id="gameMessage">
+                    🎉 Отлично! Так и работает бессуффиксный способ образования слов!
+                </div>
+            </div>
+            
+            <!-- Подсказка -->
+            <div class="hint-box">
+                <div class="hint-icon">💡</div>
+                <div class="hint-text">
+                    <strong>Как это работает:</strong> Отбрасываем суффикс и окончание. 
+                    <br>переходить → переход (убрали -и- и -ть)
+                </div>
+            </div>
+        </div>
+        
+
+    
+    <div class="image-container">
+        <img src="photo_5312153609581565952_y.jpg" alt="Бессуффиксный способ">
+    </div>
+    
+    <div class="back-button">
+        <a href="index7.html">продолжить</a>
+    </div>
+
+    <style>
+        /* Временные стили для интерактива, основной css будет в файле */
+        .hidden { display: none; }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Получаем элементы
+            const targetWords = document.querySelectorAll('.target-word');
+            const answerChips = document.querySelectorAll('.answer-chip');
+            const checkBtn = document.getElementById('checkBtn');
+            const resetBtn = document.getElementById('resetGameBtn');
+            const gameMessage = document.getElementById('gameMessage');
+            
+            // Объект для хранения ответов пользователя
+            let userAnswers = {
+                1: '',
+                2: '',
+                3: '',
+                4: ''
+            };
+            
+            // Правильные ответы
+            const correctAnswers = {
+                1: 'переход',
+                2: 'вырез',
+                3: 'синь',
+                4: 'глушь'
+            };
+            
+            // Клик на ячейку с ответом
+            answerChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    const answer = this.dataset.answer;
+                    const forPair = this.dataset.for;
+                    
+                    // Находим соответствующую target-word
+                    const target = document.getElementById(`target${forPair}`);
+                    if (target) {
+                        // Вставляем ответ
+                        target.innerHTML = `<span class="placed-answer">${answer}</span>`;
+                        
+                        // Запоминаем ответ пользователя
+                        userAnswers[forPair] = answer;
+                        
+                        // Подсвечиваем выбранный чип
+                        answerChips.forEach(c => c.classList.remove('selected'));
+                        this.classList.add('selected');
+                        
+                        // Скрываем сообщение
+                        gameMessage.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Кнопка проверки
+            checkBtn.addEventListener('click', function() {
+                let allAnswered = true;
+                let correctCount = 0;
+                
+                // Проверяем, все ли пары заполнены
+                for (let i = 1; i <= 4; i++) {
+                    if (!userAnswers[i]) {
+                        allAnswered = false;
+                        // Подсвечиваем незаполненные
+                        document.getElementById(`target${i}`).style.animation = 'shake 0.5s ease';
+                        setTimeout(() => {
+                            document.getElementById(`target${i}`).style.animation = '';
+                        }, 500);
+                    } else if (userAnswers[i] === correctAnswers[i]) {
+                        correctCount++;
+                        // Подсвечиваем правильные зелёным
+                        document.getElementById(`target${i}`).classList.add('correct');
+                    } else {
+                        // Подсвечиваем неправильные красным
+                        document.getElementById(`target${i}`).classList.add('wrong');
+                    }
+                }
+                
+                if (!allAnswered) {
+                    alert('Нужно заполнить все слова!');
+                    return;
+                }
+                
+                if (correctCount === 4) {
+                    gameMessage.classList.remove('hidden');
+                    gameMessage.style.animation = 'popIn 0.5s ease';
+                    
+                    // Добавляем конфетти-эффект (простую анимацию)
+                    document.body.style.animation = 'celebrate 0.5s ease';
+                    setTimeout(() => {
+                        document.body.style.animation = '';
+                    }, 500);
+                } else {
+                    alert(`Правильно: ${correctCount} из 4. Попробуй ещё!`);
+                }
+            });
+            
+            // Кнопка сброса
+            resetBtn.addEventListener('click', function() {
+                // Очищаем все target-ячейки
+                targetWords.forEach(target => {
+                    target.innerHTML = '<span class="placeholder">❓</span>';
+                    target.classList.remove('correct', 'wrong');
+                });
+                
+                // Сбрасываем ответы пользователя
+                userAnswers = {
+                    1: '',
+                    2: '',
+                    3: '',
+                    4: ''
+                };
+                
+                // Убираем выделение с чипов
+                answerChips.forEach(chip => chip.classList.remove('selected'));
+                
+                // Прячем сообщение
+                gameMessage.classList.add('hidden');
+            });
+            
+            // Добавляем анимацию тряски
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-10px); }
+                    75% { transform: translateX(10px); }
+                }
+                
+                @keyframes popIn {
+                    0% { transform: scale(0); }
+                    80% { transform: scale(1.1); }
+                    100% { transform: scale(1); }
+                }
+                
+                @keyframes celebrate {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.02); background: linear-gradient(135deg, #fdf5e6 0%, #c0e8d8 100%); }
+                }
+                
+                .target-word.correct {
+                    background: rgba(144, 238, 144, 0.5) !important;
+                    border-color: #2e7d32 !important;
+                }
+                
+                .target-word.wrong {
+                    background: rgba(255, 160, 160, 0.3) !important;
+                    border-color: #c62828 !important;
+                }
+                
+                .answer-chip.selected {
+                    background: #3b9c9c !important;
+                    color: white !important;
+                    transform: scale(1.05);
+                    box-shadow: 0 4px 0 #1e5f5f;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
